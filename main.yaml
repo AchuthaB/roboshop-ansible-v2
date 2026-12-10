@@ -1,0 +1,10 @@
+- name: configure {{ component }}
+  hosts: "{{ component }}"
+  become: yes
+  roles:
+  - "{{ component }}"
+
+
+# here we are using the component variable to dynamically include the role for each component.
+# The component variable is defined in the roboshop.yaml file and is passed to the playbook when it is run. 
+#This allows us to reuse the same playbook for different components without having to create separate playbooks for each one.
